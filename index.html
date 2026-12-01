@@ -1,427 +1,513 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <!-- ======= Start Google Tag Manager ======= -->
-
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-5BB8W2X');</script>
-
-  <!-- ======= End Google Tag Manager ======= -->
-
-
-
   <link rel="icon" type="image/png" href="assets/img/logo.png"/>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>My Portfolio</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-
-
-  <!-- Google Fonts -->
-
+  <title>Sivapraveena Palanisamy | Portfolio</title>
+  <meta content="Sivapraveena Palanisamy - Computer Science and Business Systems Engineer, ML Developer, Full Stack Developer" name="description">
+  <meta content="Sivapraveena, portfolio, machine learning, full stack, NIC, TCE, Python, React, LLM, data analyst" name="keywords">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-
-
-  <!-- Vendor CSS Files -->
-
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
   <link href="assets/vendor/remixicon/remixicon.css" rel="stylesheet">
   <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
   <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
   <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
-
-
-
-  <!-- Template Main CSS File -->
-
   <link href="assets/css/style.css" rel="stylesheet">
-
-
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-169007209-3"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'UA-169007209-3');
-  </script>
-
-
-
+  <style>
+    .project-card,.cert-card,.learning-card{background:rgba(255,255,255,0.05);border:1px solid rgba(18,214,64,0.2);border-radius:12px;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;}
+    .project-card:hover,.cert-card:hover,.learning-card:hover{transform:translateY(-4px);border-color:#12d640;box-shadow:0 8px 24px rgba(18,214,64,0.15);}
+    .tech-badge{display:inline-block;background:rgba(18,214,64,0.10);color:#12d640;border:1px solid rgba(18,214,64,0.3);border-radius:20px;padding:2px 11px;font-size:0.74rem;margin:2px 3px 4px 0;}
+    .project-card{padding:20px;margin-bottom:22px;}
+    .proj-status{display:inline-block;font-size:0.70rem;font-weight:600;padding:2px 10px;border-radius:20px;margin-bottom:8px;letter-spacing:0.04em;text-transform:uppercase;}
+    .status-done{background:rgba(18,214,64,0.15);color:#12d640;border:1px solid rgba(18,214,64,0.4);}
+    .status-wip{background:rgba(255,193,7,0.15);color:#ffc107;border:1px solid rgba(255,193,7,0.4);}
+    .status-academic{background:rgba(13,202,240,0.15);color:#0dcaf0;border:1px solid rgba(13,202,240,0.4);}
+    .project-card h5{color:#fff;margin-bottom:6px;font-size:1rem;}
+    .project-card p{color:#bbb;font-size:0.88rem;margin-bottom:10px;line-height:1.5;}
+    .project-links a{color:#12d640;font-size:0.83rem;margin-right:14px;text-decoration:none;}
+    .project-links a:hover{text-decoration:underline;}
+    .proj-col-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+    .proj-col-tab{padding:7px 20px;border-radius:25px;cursor:pointer;font-size:0.86rem;font-weight:600;border:1px solid rgba(18,214,64,0.25);color:#aaa;background:rgba(255,255,255,0.04);transition:all 0.2s;}
+    .proj-col-tab.active,.proj-col-tab:hover{background:rgba(18,214,64,0.14);color:#12d640;border-color:#12d640;}
+    .proj-col-panel{display:none;}
+    .proj-col-panel.active{display:flex;flex-wrap:wrap;gap:0;}
+    .skills-tabs .nav-link{color:#aaa;border:1px solid rgba(18,214,64,0.2);border-radius:20px;padding:5px 18px;margin:4px;font-size:0.88rem;transition:all 0.2s;}
+    .skills-tabs .nav-link.active,.skills-tabs .nav-link:hover{background:rgba(18,214,64,0.15);color:#12d640;border-color:#12d640;}
+    .skill-item{text-align:center;width:60px;}
+    .skill-item figcaption{color:#ccc;font-size:0.75rem;margin-top:5px;}
+    .skill-tab-pane{display:none;flex-wrap:wrap;gap:22px;padding-top:16px;}
+    .skill-tab-pane.active-tab{display:flex;}
+    .learning-card{padding:18px 20px;margin-bottom:16px;display:flex;gap:16px;align-items:flex-start;}
+    .learning-icon{font-size:1.9rem;color:#12d640;flex-shrink:0;}
+    .learning-body h5{color:#12d640;font-size:0.95rem;margin-bottom:3px;}
+    .learning-body p{color:#bbb;font-size:0.83rem;margin-bottom:4px;}
+    .progress-label{display:flex;justify-content:space-between;margin-bottom:3px;}
+    .progress-label span{color:#aaa;font-size:0.76rem;}
+    .learn-progress{height:5px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;margin-bottom:6px;}
+    .learn-progress-bar{height:100%;background:linear-gradient(90deg,#12d640,#00b4d8);border-radius:4px;transition:width 1s ease;}
+    .working-on-badge{display:inline-block;background:rgba(255,193,7,0.12);color:#ffc107;border:1px solid rgba(255,193,7,0.3);border-radius:20px;padding:2px 10px;font-size:0.73rem;margin:3px;}
+    .cert-card{padding:15px 18px;margin-bottom:12px;display:flex;align-items:flex-start;gap:13px;}
+    .cert-icon{font-size:1.7rem;color:#12d640;flex-shrink:0;margin-top:2px;}
+    .cert-icon.trophy{color:#ffc107;}
+    .cert-body h5{color:#12d640;margin-bottom:2px;font-size:0.92rem;}
+    .cert-body .cert-issuer{color:#999;font-size:0.80rem;}
+    .cert-body .cert-date{color:#666;font-size:0.76rem;margin-bottom:4px;}
+    .cert-body a{color:#12d640;font-size:0.78rem;text-decoration:none;}
+    .cert-body a:hover{text-decoration:underline;}
+    .cert-category-title{color:#12d640;font-size:0.95rem;font-weight:700;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(18,214,64,0.18);}
+    .section-note{color:#777;font-size:0.83rem;margin-top:-6px;margin-bottom:20px;}
+  </style>
 </head>
-
-
-
 <body>
-  
-  <!-- ======= Start Google Tag Manager (noscript) ======= -->
-
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BB8W2X"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  
-  <!-- ======= End Google Tag Manager (noscript) ======= -->
-
-
-  
-  <!--
-  <img class="background-image" src="assets/img/background/tunnel_slowmo.gif" />
-  -->
   <video class="background-image" src="assets/img/background/binary_rain.mp4" muted loop autoplay></video>
 
-
-  <!-- ======= Start Header ======= -->
-  
+  <!-- Header -->
   <header id="header" class="header-tops">
     <div class="container">
       <h1><a href="index.html">SIVAPRAVEENA PALANISAMY</a></h1>
       <h2 style="color:#fff">I am <span class="typing" style="color:#12D640"></span></h2>
       <nav class="nav-menu d-none d-lg-block">
         <ul>
-          <li class="active"><a href="#header"> <span>Home</span></a></li>
-          <li><a href="#about"> <span>About</span></a></li>
-          <li><a href="#education"> <span>Education</span></a></li>
-          <li><a href="#experience"> <span>Experience</span></a></li>
-          <li><a href="#projects"> <span>Projects</span></a></li>
-          <li><a href="#skills"> <span>Skills</span></a></li>
-          <li><a href="#cv"> <span>CV</span></a></li>
-          <li><a href="#contact"> <span>Contact</span></a></li>
+          <li class="active"><a href="#header"><span>Home</span></a></li>
+          <li><a href="#about"><span>About</span></a></li>
+          <li><a href="#education"><span>Education</span></a></li>
+          <li><a href="#experience"><span>Experience</span></a></li>
+          <li><a href="#projects"><span>Projects</span></a></li>
+          <li><a href="#skills"><span>Skills</span></a></li>
+          <li><a href="#learning"><span>Learning</span></a></li>
+          <li><a href="#certifications"><span>Certifications</span></a></li>
+          <li><a href="#cv"><span>CV</span></a></li>
+          <li><a href="#contact"><span>Contact</span></a></li>
         </ul>
       </nav>
       <div class="social-links">
         <a href="mailto:vishalisibi@gmail.com" target="_blank" class="gmail"><i class="bx bxl-google"></i></a>
         <a href="https://www.linkedin.com/in/sivapraveena-palanisamy-/" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
         <a href="https://github.com/Sivapraveena-20" target="_blank" class="github"><i class="bx bxl-github"></i></a>
-        <a href="https://leetcode.com/u/ozco2gXqNz/" target="_blank" class="leetcode"><img class="svg" src="assets/img/social/leetcode.svg" width="13" /></a>
+        <a href="https://leetcode.com/u/ozco2gXqNz/" target="_blank" class="leetcode"><img class="svg" src="assets/img/social/leetcode.svg" width="13"/></a>
       </div>
     </div>
   </header>
-  
-  <!-- ======= End Header ======= -->
 
-
-
-  <!-- ======= Start About Section ======= -->
-
+  <!-- About -->
   <section id="about" class="about">
     <div class="about-me container">
-      <div class="section-title">
-        <h2>About Me</h2>
-      </div>
+      <div class="section-title"><h2>About Me</h2></div>
       <div class="row">
         <div class="col-lg-4" data-aos="fade-right">
-          <img src="assets\img\about\siva copy.jpg" class="img-fluid" alt="">
+          <img src="assets/img/about/siva copy.jpg" class="img-fluid" alt="Sivapraveena Palanisamy">
         </div>
         <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
           <p>
-            Hi there, my name is Sivapraveena Palanismay.<br><br>
-            
-            I’m a graduate of Thiagarajar College of Engineering with a bachelor’s degree in Computer Science and Business Systems.
-             My academic journey seamlessly integrates these fields, providing me with a strong
-            foundation in programming, data structures, business management and software development –
-            all areas that align with my personal interests. This combination of skills allows me to innovate at the crossroads
-            of hardware and software, bridging intricate technological gaps.<br><br>
-            
-            I’ve gained experience across various sectors.
-            In these roles, I’ve used my technical expertise and collaboration skills to contribute to significant projects in
-            intelligent systems, Machine Learning. These experiences demonstrate
-            my ability to navigate complex challenges and drive interdisciplinary projects, both in academia and industry. With a
-            passion for technology and a versatile skill set that spans multiple domains, I’m well-positioned to make lasting contributions
-            through innovation and teamwork.
-        </p>
+            Hi, I'm <strong style="color:#12d640">Sivapraveena Palanisamy</strong> — a B.Tech graduate in Computer Science &amp; Business Systems from Thiagarajar College of Engineering, Madurai (Class of 2026).<br><br>
+            I work at the intersection of AI/ML and software development, with hands-on experience in LLM deployment, containerisation, and database systems. My internships at <strong>NIC Chennai</strong> and <strong>Protégé Wealth</strong> have sharpened both my technical and analytical skills.<br><br>
+            Currently upskilling in <strong>Data Analytics</strong> and <strong>Machine Learning</strong>, actively building projects and seeking full-time opportunities.
+          </p>
+          <a href="SIVAPRAVEENA_PALANISAMY.pdf" target="_blank" style="display:inline-block;margin-top:10px;padding:8px 22px;background:rgba(18,214,64,0.15);color:#12d640;border:1px solid #12d640;border-radius:20px;text-decoration:none;font-size:0.9rem;">
+            <i class="bx bx-download"></i>&nbsp; Download CV
+          </a>
         </div>
       </div>
     </div>
   </section>
-  
-  <!-- ======= End About Section ======= -->
 
-
-
-  <!-- ======= Start Education Section ======= -->
-
+  <!-- Education -->
   <section id="education" class="services">
     <div class="container">
-      <div class="section-title">
-        <h2>Education</h2>
-      </div>
+      <div class="section-title"><h2>Education</h2></div>
       <div class="row">
         <div class="col-lg-12" data-aos="fade-up">
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <a href="https://www.tce.edu/" target="_blank"><img src="assets\img\education\TCE Logo.png" class="img-fluid" style="float:left;margin:0 10px 0 0;" width="90"></a>
-            <h4 style="text-align:left;"><a href="https://www.tce.edu/" target="_blank" style="color:#12d640">THIAGARAJAR COLLEGE OF ENGINEERING</a><br> </h4>
-            <h5 style="text-align:left;"><em>Bachelor of Technology in Computer Science and Business Systems; <strong>CGPA: 7.21/10</strong></em></h5>
-            <span class="left" style="float:left;color:#fff;"><em>2022-2026</em></span>
-            <span class="right" style="float:right;color:#fff;"><em>Madurai,TamilNadu,India</em></span><br><br>
+          <div class="col-md-12 mt-4 mt-md-0 icon-box">
+            <a href="https://www.tce.edu/" target="_blank"><img src="assets/img/education/TCE Logo.png" class="img-fluid" style="float:left;margin:0 12px 0 0;" width="88"></a>
+            <h4 style="text-align:left;"><a href="https://www.tce.edu/" target="_blank" style="color:#12d640">THIAGARAJAR COLLEGE OF ENGINEERING</a></h4>
+            <h5 style="text-align:left;"><em>B.Tech – Computer Science and Business Systems &nbsp;|&nbsp; <strong>CGPA: 7.21/10</strong></em></h5>
+            <span style="float:left;color:#fff;"><em>2022 – 2026</em></span>
+            <span style="float:right;color:#fff;"><em>Madurai, Tamil Nadu</em></span><br><br>
             <h6 style="text-align:left;"><strong>Relevant Coursework:</strong></h6>
             <ul style="columns:2;text-align:left;">
-              <li>Programming Languages: C, C++, Java</li>
-              <li>Introduction to Java</li>
-              <li>Database management: Oracle</li>
-              <li>Introduction to Computer Networks</li>
+              <li>Programming: C, C++, Java, Python</li>
+              <li>Data Structures &amp; Algorithms</li>
+              <li>Database Management: Oracle / MySQL</li>
+              <li>Computer Networks</li>
+              <li>Machine Learning</li>
+              <li>Business Analytics</li>
             </ul>
           </div>
         </div>
         <div class="col-lg-12" data-aos="fade-up">
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <a href="http://www.velammalschoolskarur.edu.in/" target="_blank"><img src="assets\img\education\Velammal logo.png" class="img-fluid" style="float:left;margin:0 10px 0 0;" width="90"></a>
-            <h4 style="text-align:left;"><a href="http://www.velammalschoolskarur.edu.in/" target="_blank" style="color:#12d640">Velammal Vidyalaya</a><br> </h4>
-            <h5 style="text-align:left;"><em>Higher Secondary School; <strong>Percentage: 84.2%</strong></em></h5>
-            <span class="left" style="float:left;color:#fff;"><em>Year of Passing:2021</em></span>
-            <span class="right" style="float:right;color:#fff;"><em>Karur, TamilNadu, India</em></span><br><br>
-            <h6 style="text-align:left;"><strong>Key Subjects:</strong></h6>
+          <div class="col-md-12 mt-4 mt-md-0 icon-box">
+            <a href="http://www.velammalschoolskarur.edu.in/" target="_blank"><img src="assets/img/education/Velammal logo.png" class="img-fluid" style="float:left;margin:0 12px 0 0;" width="88"></a>
+            <h4 style="text-align:left;"><a href="http://www.velammalschoolskarur.edu.in/" target="_blank" style="color:#12d640">Velammal Vidyalaya</a></h4>
+            <h5 style="text-align:left;"><em>Higher Secondary (HSC) &nbsp;|&nbsp; <strong>84.2%</strong></em></h5>
+            <span style="float:left;color:#fff;"><em>Year of Passing: 2021</em></span>
+            <span style="float:right;color:#fff;"><em>Karur, Tamil Nadu</em></span><br><br>
+             <h6 style="text-align:left;"><strong>Relevant Coursework:</strong></h6>
             <ul style="columns:2;text-align:left;">
-              <li>English</li>
               <li>Mathematics</li>
-              <li>Physics</li>
               <li>Biology</li>
               <li>Chemistry</li>
+              <li>Physics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="services">
+    <div class="container">
+      <div class="section-title"><h2>Experience</h2></div>
+      <div class="row">
+        <div class="col-lg-12" data-aos="fade-up">
+          <div class="col-md-12 mt-4 mt-md-0 icon-box">
+            <a href="https://www.nic.in/" target="_blank"><img src="assets/img/education/NIC logo.png" class="img-fluid" style="float:left;margin:0 12px 0 0;" width="88"></a>
+            <h4 style="text-align:left;"><a href="https://www.nic.in/" target="_blank" style="color:#12d640">National Informatics Center (NIC)</a></h4>
+            <h5 style="text-align:left;"><em>AI/ML Intern – LLM-based PDF Keyword Extraction</em></h5>
+            <span style="float:left;color:#fff;"><em>Dec 2024 – Jan 2025 &nbsp;|&nbsp; Chennai, India</em></span><br><br>
+            <ul style="text-align:left;margin-top:8px;">
+              <li>Applied LLM (Tiny LLaMA) to extract predefined keywords from large PDF collections using Python.</li>
+              <li>Deployed the full solution inside a Docker container for secure, on-premise operation.</li>
+              <li>Set up a local knowledge base with company documents to ensure data privacy and eliminate cloud dependency.</li>
+              <li><strong>Stack:</strong> Python · LLaMA · Docker · NLP · PDF Processing</li>
             </ul>
           </div>
         </div>
         <div class="col-lg-12" data-aos="fade-up">
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <a href="http://www.velammalschoolskarur.edu.in/" target="_blank"><img src="assets\img\education\Velammal logo.png" class="img-fluid" style="float:left;margin:0 10px 0 0;" width="90"></a>
-            <h4 style="text-align:left;"><a href="http://www.velammalschoolskarur.edu.in/" target="_blank" style="color:#12d640">Velammal VIdyalaya</a><br> </h4>
-            <h5 style="text-align:left;"><em>SSLC; <strong>Percentage: 65%</strong></em></h5>
-            <span class="left" style="float:left;color:#fff;"><em>Year of Passing: 2019</em></span>
-            <span class="right" style="float:right;color:#fff;"><em>Karur, TamilNadu, India</em></span><br><br>
+          <div class="col-md-12 mt-4 mt-md-0 icon-box">
+            <a href="https://www.linkedin.com/company/protege-wealth/" target="_blank"><img src="assets/img/education/Protege logo.png" class="img-fluid" style="float:left;margin:0 12px 0 0;" width="88"></a>
+            <h4 style="text-align:left;"><a href="https://www.linkedin.com/company/protege-wealth/" target="_blank" style="color:#12d640">Protégé Wealth</a></h4>
+            <h5 style="text-align:left;"><em>Finance Intern – Fundamental Stock Analysis</em></h5>
+            <span style="float:left;color:#fff;"><em>Jun 2024 &nbsp;|&nbsp; Bengaluru, Karnataka (Hybrid)</em></span><br><br>
+            <ul style="text-align:left;margin-top:8px;">
+              <li>Conducted financial analysis and valuation modelling using comparables analysis and ballpark estimation.</li>
+              <li>Gained practical exposure to startup financial modelling, investment strategy, and client portfolio advisory.</li>
+            </ul>
           </div>
-        </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======= End Education Section ======= -->
-
-
-
-  <!-- ======= Start Experience Section ======= -->
-
-  <section id="experience" class="services">     
-  <div class="container">
-    <div class="section-title">
-      <h2>Experience</h2>
-    </div>
-
-    <div class="row">
-      <!-- Experience 1: Protégé Wealth -->
-      <div class="col-lg-12" data-aos="fade-up">
-        <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-          <a href="https://www.linkedin.com/company/protege-wealth/posts/?feedView=all" target="_blank">
-            <img src="assets/img/education/Protege logo.png" class="img-fluid" style="float:left;margin:0 10px 0 0;" width="90">
-          </a>
-          <h4 style="text-align:left;">
-            <a href="https://www.linkedin.com/company/protege-wealth/posts/?feedView=all" target="_blank" style="color:#12d640">Protégé Wealth</a>
-          </h4>
-          <h5 style="text-align:left;"><em>Fundamental Analysis of Stock</em></h5>
-          <span class="left" style="float:left;color:#fff;"><em>03-June-2024 to 21-June-2024; Hybrid</em></span>
-          <span class="right" style="float:right;color:#fff;"><em>Karnataka, Bengaluru</em></span>
-          <br><br>
-          <ul style="text-align:left;">
-            <li>The internship experience highlighted the firm's dedication to excellence, innovation and client satisfaction, providing valuable insights into the dynamics of the financial advisory industry.</li>
-            <li>During my internship at Protégé, I played a pivotal role in conducting financial analyses and developing models to assess the value of specific companies. This involved employing various methodologies such as company comparable analysis, ballpark estimation, and startup financial models to provide valuable insights to our clients.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Experience 2: NIC -->
-      <div class="col-lg-12" data-aos="fade-up">
-        <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-          <a href="https://www.linkedin.com/company/nicmeity/posts/?feedView=all" target="_blank">
-            <img src="assets/img/education/NIC logo.png" class="img-fluid" style="float:left;margin:0 10px 0 0;" width="90">
-          </a>
-          <h4 style="text-align:left;">
-            <a href="https://www.linkedin.com/company/nicmeity/posts/?feedView=all" target="_blank" style="color:#12d640">National Informatics Center</a>
-          </h4>
-          <h5 style="text-align:left;"><em>LLM Approach to Extract Defined Keywords From Collection of PDFs using Python.</em></h5>
-          <span class="left" style="float:left;color:#fff;"><em>13-December-2024 to 10-January-2025; Offline</em></span>
-          <span class="right" style="float:right;color:#fff;"><em>Chennai</em></span>
-          <br><br>
-          <ul style="text-align:left;">
-            <li>During my 2 weeks internship at National Informatics Center (NIC), I worked on:</li>
-            <li>✅ Applying LLM (Large Language Model) techniques to extract predefined keywords from PDFs using Python</li>
-            <li>✅ Building and hosting a custom model using Tiny LLaMA</li>
-            <li>✅ Deploying the solution inside a Docker container for seamless operation</li>
-            <li>✅ Setting up a local knowledge base with company-related documents to ensure secure, on-premise data processing</li>
-            <li>This experience deepened my skills in AI/ML deployment, containerization, document processing, and data privacy — and I’m excited to apply this knowledge to future projects and collaborations.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-  <!-- ======= End Experience Section ======= -->
-
-
-
-  <!-- ======= Start Projects Section ======= -->
-
-  <!--<section id="projects" class="services">
+ <!-- Projects: Academic Projects | Own Projects -->
+  <section id="projects" class="services">
     <div class="container">
-      <div class="section-title">
-        <h2>Projects</h2>
+      <div class="section-title"><h2>Projects</h2></div>
+      
+      <div class="proj-col-tabs">
+        <div class="proj-col-tab active" onclick="switchProjTab(this,'proj-academic')">🎓 Academic Projects</div>
+        <div class="proj-col-tab" onclick="switchProjTab(this,'proj-own')">🚀 Own Projects</div>
       </div>
-      <div class="row">
-        <div class="col-lg-12" data-aos="fade-up" style="display:inline-block;">
-          <div class="col-md-4 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100" style="padding:0px 0px;padding-bottom:5px;display:inline-block;">
-            <a href="https://github.com/arasgungore/filters-and-fractals" target="_blank" rel="noreferrer"><img style="padding:5px 5px;" src="assets/img/projects/image_manipulation_and_fractals.jpg" class="img-fluid" width="300" height="300"></a>
-            <a href="https://github.com/arasgungore/filters-and-fractals" target="_blank" rel="noreferrer"><h5 style="padding:5px 5px;color:#12d640"><strong>Filters and Fractals</strong></h5></a>
-            <p style="padding:0px 2px;color:#fff;">A C project which implements various image processing operations and recursive fractal generating algorithms.</p>
+
+      <div class="proj-col-panel active row" id="proj-academic">
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-academic">🎓 Academic</span>
+            <h5><i class="bx bx-store"></i>&nbsp; Auction Platform for Farmers</h5>
+            <p>Designed an auction platform where farmers can conduct auctions and customers can discover and bid on produce.</p>
+            <div><span class="tech-badge">Java</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
           </div>
-          <div class="col-md-4 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100" style="padding:0px 0px;padding-bottom:5px;display:inline-block;">
-            <a href="https://github.com/arasgungore/N-puzzle-solver" target="_blank" rel="noreferrer"><img style="padding:5px 5px;" src="assets/img/projects/n_puzzle_solver.jpg" class="img-fluid" width="324" height="324"></a>
-            <a href="https://github.com/arasgungore/N-puzzle-solver" target="_blank" rel="noreferrer"><h5 style="padding:5px 5px;color:#12d640"><strong>N&#8209;Puzzle Solver</strong></h5></a>
-            <p style="padding:0px 2px;color:#fff;">A C++ project which efficiently solves any given N&#8209;puzzle using backtracking on a decision tree.</p>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-academic">🎓 Academic</span>
+            <h5><i class="bx bx-mobile-alt"></i>&nbsp; Mobile Banking Application for the Visually Impaired</h5>
+            <p>A mobile banking app that empowers visually impaired users through a voice assistant, ensuring secure transactions while helping prevent fraud.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Voice Assistant</span><span class="tech-badge">Security</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-academic">🎓 Academic</span>
+            <h5><i class="bx bx-bar-chart-square"></i>&nbsp; Supplier Evaluation And Ranking &amp; Ranking</h5>
+            <p>Evaluates and ranks suppliers on delivery time, defect rate and cost efficiency using historical data, predicts future performance and provides a scoring system.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Machine Learning</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/suba4123/SUPPLIER-EVALUATION-AND-RANKING" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-academic">🎓 Academic</span>
+            <h5><i class="bx bx-health"></i>&nbsp; Explainable White-Box ML for Endometriosis Prediction</h5>
+            <p>Designed a transparent white-box model for predictions, compared interpretable models against traditional black-box approaches, and extracted medically meaningful rules to aid clinicians in early risk assessment.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Machine Learning</span><span class="tech-badge">Explainable AI</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/Explainable-Whitebox-Endometriosis-Prediction" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-academic">🎓 Academic</span>
+            <h5><i class="bx bx-brain"></i>&nbsp; LLM-based Keyword Extraction from PDFs</h5>
+            <p>Extracts defined keywords from PDF documents using a locally hosted lightweight LLM with document-aware pipelines and vector search, containerised with Docker and accessed through a chat UI.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">TinyLLaMA</span><span class="tech-badge">Ollama</span><span class="tech-badge">LangChain / LlamaIndex</span><span class="tech-badge">FAISS</span><span class="tech-badge">Docker</span><span class="tech-badge">OpenWebUI</span><span class="tech-badge">Bash</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-col-panel row" id="proj-own">
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-data"></i>&nbsp; Online Bookstore Management System</h5>
+            <p>A relational database system for an online bookstore built in MySQL Workbench, with a project report and SQL query reference.</p>
+            <div><span class="tech-badge">MySQL</span><span class="tech-badge">SQL</span><span class="tech-badge">Database Design</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/Online_-BookStore_Management_System" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-transfer"></i>&nbsp; Google Pay Expense Sharing</h5>
+            <p>An expense-sharing project inspired by Google Pay that splits shared expenses among groups and tracks balances.</p>
+            <div><span class="tech-badge">Expense Splitting</span><span class="tech-badge">Data Handling</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/google_pay_expense_sharing" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-car"></i>&nbsp; Uber Ride Data Analysis</h5>
+            <p>Exploratory analysis of Uber ride data to uncover demand, timing and trip patterns.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Data Analysis</span><span class="tech-badge">Visualisation</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/Uber-Ride-Data-Analysis" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-baseball"></i>&nbsp; IPL Cricket Data Analysis</h5>
+            <p>Data analysis of IPL cricket matches and players to surface performance trends and insights.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Data Analysis</span><span class="tech-badge">Visualisation</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/IPL-Cricket-Analysis-Prediction" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-shield-quarter"></i>&nbsp; Travel Insurance Prediction</h5>
+            <p>A predictive model that estimates whether a customer is likely to purchase travel insurance.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Machine Learning</span><span class="tech-badge">Classification</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/travel-insurance-purchase-prediction" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-group"></i>&nbsp; RFM Cohort Customer Analysis</h5>
+            <p>Customer segmentation using Recency, Frequency and Monetary analysis together with cohort analysis.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">RFM</span><span class="tech-badge">Customer Analytics</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/RFM-Cohort-Customer-Analysis" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="project-card">
+            <span class="proj-status status-done">✓ Own Project</span>
+            <h5><i class="bx bx-user-minus"></i>&nbsp; Customer Churn Prediction</h5>
+            <p>A machine learning model that predicts which customers are likely to churn so they can be retained.</p>
+            <div><span class="tech-badge">Python</span><span class="tech-badge">Machine Learning</span><span class="tech-badge">Classification</span></div>
+            <div class="project-links mt-2"><a href="https://github.com/Sivapraveena-20/Customer-Churn-Prediction" target="_blank"><i class="bx bxl-github"></i> GitHub</a></div>
           </div>
         </div>
       </div>
     </div>
   </section>
--->
-  <!-- ======= End Projects Section ======= -->
 
-
-
-  <!-- ======= Start Skills Section ======= -->
-
+  <!-- Skills -->
   <section id="skills" class="services">
     <div class="container">
-      <div class="section-title">
-        <h2>Skills</h2>
-      </div>
+      <div class="section-title"><h2>Skills</h2></div>
       <div class="row">
         <div class="col-lg-12" data-aos="fade-up">
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <h4 style="text-align:left;color:#12d640;">Languages</h4>
-            <div style="text-align:left;">
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.cprogramming.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/arasgungore/arasgungore/main/icons/c.svg" alt="c" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">C</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.cplusplus.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/arasgungore/arasgungore/main/icons/cplusplus.svg" alt="cplusplus" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">C++</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-              
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">Java</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-              
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">Python</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-
-
-              
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.r-project.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/r/r-original.svg" alt="r" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">R</figcaption>
-              </figure>
+          <ul class="nav skills-tabs flex-wrap" id="skillsTab">
+            <li class="nav-item"><a class="nav-link active" href="#" onclick="switchSkillTab(event,'tab-languages')">Programming Languages</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="switchSkillTab(event,'tab-db')">Databases</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="switchSkillTab(event,'tab-ds')">Data Science & Analytics</a></li>      
+            <li class="nav-item"><a class="nav-link" href="#" onclick="switchSkillTab(event,'tab-tools')">Tools</a></li>
+          </ul>
+          <div class="mt-2">
+            <div class="skill-tab-pane active-tab" id="tab-languages">
+              <figure class="skill-item"><a href="https://www.java.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" width="44" height="44"/></a><figcaption>Java</figcaption></figure>
+              <figure class="skill-item"><a href="https://www.python.org" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" width="44" height="44"/></a><figcaption>Python</figcaption></figure>
+              <figure class="skill-item"><a href="https://www.r-project.org" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/r/r-original.svg" alt="R" width="44" height="44"/></a><figcaption>R</figcaption></figure>
+            <figure class="skill-item"><a href="https://www.mathworks.com/products/matlab.html" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matlab/matlab-original.svg" alt="MATLAB" width="44" height="44"/></a><figcaption>MATLAB</figcaption></figure>
             </div>
-          </div>
-          <div class="col-md-12 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <h4 style="text-align:left;color:#12d640;">Technologies</h4>
-            <div style="text-align:left;">
-              <figure class="item" style="display:inline-block;">
-  
-
-              <figure class="item" style="display:inline-block;">
-                <a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">Node.js</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-
-              <figure class="item" style="display:inline-block;">
-                <a href="https://reactjs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="reactjs" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">React.js</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-              
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.mysql.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">MySQL</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-
-              <figure class="item" style="display:inline-block;">
-                <a href="https://www.mongodb.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">MongoDB</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-            
-              
-              <figure class="item" style="display:inline-block;">
-                <a href="https://unity.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/unity3d/unity3d-icon.svg" alt="unity" width="40" height="40" /> </a>
-                <figcaption style="text-align:center;">Unity</figcaption>
-              </figure>
-              &nbsp; &nbsp;
-  
+            <div class="skill-tab-pane" id="tab-db">
+              <figure class="skill-item"><a href="https://www.mysql.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="MySQL" width="44" height="44"/></a><figcaption>MySQL</figcaption></figure>
+              <figure class="skill-item"><a href="https://www.mongodb.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="MongoDB" width="44" height="44"/></a><figcaption>MongoDB</figcaption></figure>
+              <figure class="skill-item"><a href="https://www.oracle.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" alt="Oracle" width="44" height="44"/></a><figcaption>Oracle</figcaption></figure>
             </div>
-          </div>
-        </figure>
-        &nbsp; &nbsp;
-      
+            <div class="skill-tab-pane" id="tab-ds">
+              <figure class="skill-item"><a href="https://pandas.pydata.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="Pandas" width="44" height="44"/></a><figcaption>Pandas</figcaption></figure>
+              <figure class="skill-item"><a href="https://numpy.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="NumPy" width="44" height="44"/></a><figcaption>NumPy</figcaption></figure>
+              <figure class="skill-item"><a href="https://matplotlib.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib" width="44" height="44"/></a><figcaption>Matplotlib</figcaption></figure>
+              <figure class="skill-item"><a href="https://seaborn.pydata.org/" target="_blank"><img src="https://seaborn.pydata.org/_static/logo-wide-lightbg.svg" alt="Seaborn" width="44" height="44"/></a><figcaption>Seaborn</figcaption></figure>
+              <figure class="skill-item"><a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis" target="_blank"><img src="https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/chart-no-axes-combined.svg" alt="EDA" width="44" height="44"/></a><figcaption>EDA</figcaption></figure>
+              <figure class="skill-item"><a href="https://pandas.pydata.org/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" alt="Data Cleaning" width="44" height="44"/></a><figcaption>Data Cleaning</figcaption></figure>
+              <figure class="skill-item"><a href="https://www.scipy.org/" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/SCIPY_2.svg" alt="Statistical Analysis" width="44" height="44"/></a><figcaption>Statistical Analysis</figcaption></figure>
+              <figure class="skill-item"><a href="https://matplotlib.org/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/matplotlib/matplotlib-original.svg" alt="Data Visualization" width="44" height="44"/></a><figcaption>Data Visualization</figcaption></figure>
+            </div>
+            <div class="skill-tab-pane" id="tab-tools">
+              <figure class="skill-item"><a href="https://git-scm.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" alt="Git" width="44" height="44"/></a><figcaption>Git</figcaption></figure>
+              <figure class="skill-item"><a href="https://github.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg" alt="GitHub" width="44" height="44"/></a><figcaption>GitHub</figcaption></figure>
+              <figure class="skill-item"><a href="https://code.visualstudio.com" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg" alt="VS Code" width="44" height="44"/></a><figcaption>VS Code</figcaption></figure>
+              <figure class="skill-item"><a href="https://www.mysql.com/products/workbench/" target="_blank"><img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg" alt="MySQL Workbench" width="44" height="44"/></a><figcaption>MySQL Workbench</figcaption></figure>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ======= End Skills Section ======= -->
+  <!-- Currently Learning -->
+  <section id="learning" class="services">
+    <div class="container">
+      <div class="section-title"><h2>Currently Learning</h2></div>
+      <p class="section-note">What I'm actively studying and building right now — updated as I grow.</p>
+      <div class="row">
+        <div class="col-lg-6" data-aos="fade-up">
 
+          <div class="learning-card">
+            <div class="learning-icon"><i class="bx bx-bar-chart-alt-2"></i></div>
+            <div class="learning-body" style="flex:1;">
+              <h5>Data Analytics</h5>
+              <p>End-to-end analytics — data wrangling, EDA, dashboards, and business storytelling with data.</p>
+              <div class="progress-label"><span>Pandas · NumPy · SQL · Matplotlib</span><span>100%</span></div>
+              <div class="learn-progress"><div class="learn-progress-bar" style="width:100%"></div></div>
+              <span class="tech-badge">Python</span><span class="tech-badge">Pandas</span><span class="tech-badge">SQL</span><span class="tech-badge">Tableau</span>
+            </div>
+          </div>
 
+          <div class="learning-card">
+            <div class="learning-icon"><i class="bx bxl-python"></i></div>
+            <div class="learning-body" style="flex:1;">
+              <h5>Advanced Python for ML</h5>
+              <p>Deepening ML foundations — model building, feature engineering, evaluation, and deployment pipelines.</p>
+              <div class="progress-label"><span>Scikit-learn · Pandas · NumPy</span><span>55%</span></div>
+              <div class="learn-progress"><div class="learn-progress-bar" style="width:55%"></div></div>
+              <span class="tech-badge">Scikit-learn</span><span class="tech-badge">NumPy</span><span class="tech-badge">Jupyter</span>
+            </div>
+          </div>
 
-  <!-- ======= Start CV Section ======= -->
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
 
+          <div class="learning-card">
+            <div class="learning-icon"><i class="bx bx-network-chart"></i></div>
+            <div class="learning-body" style="flex:1;">
+              <h5>Power BI / Tableau</h5>
+              <p>Building interactive business dashboards and visualising insights for non-technical stakeholders.</p>
+              <div class="progress-label"><span>Dashboard Design · DAX · Filters</span><span>40%</span></div>
+              <div class="learn-progress"><div class="learn-progress-bar" style="width:40%"></div></div>
+              <span class="tech-badge">Power BI</span><span class="tech-badge">Tableau</span><span class="tech-badge">DAX</span>
+            </div>
+
+          </div>
+            <div class="learning-card">
+            <div class="learning-icon"><i class="bx bx-brain"></i></div>
+            <div class="learning-body" style="flex:1;">
+              <h5>Generative AI &amp; LLMs</h5>
+              <p>Currently exploring Generative AI fundamentals, Large Language Models (LLMs), prompt engineering, and AI-powered application development.</p>
+              <div class="progress-label">
+              <span>Python · LLMs · Prompt Engineering · RAG</span>
+              <span>15%</span>
+          </div>
+          <div class="learn-progress">
+            <div class="learn-progress-bar" style="width:15%"></div>
+          </div>
+            <span class="tech-badge">Generative AI</span>
+            <span class="tech-badge">LLMs</span>
+            <span class="tech-badge">Prompt Engineering</span>
+            <span class="tech-badge">RAG</span>
+          </div>
+          </div>
+          </div>
+
+<!-- Currently Working On strip -->
+<div class="col-lg-12 mt-4" data-aos="fade-up">
+  <div style="background:rgba(255,193,7,0.06);border:1px solid rgba(255,193,7,0.25);border-radius:12px;padding:20px 24px;">
+
+    <h5 style="color:#ffc107;margin-bottom:14px;">
+      <i class="bx bx-wrench"></i>&nbsp; Currently Working On
+    </h5>
+
+    <div style="display:flex;flex-wrap:wrap;">
+      <span class="working-on-badge">🐍 Python Fundamentals & Coding</span>
+      <span class="working-on-badge">🗄️ SQL & MySQL Practice</span>
+      <span class="working-on-badge">📊 Advanced Excel Learning</span>
+      <span class="working-on-badge">📈 Power BI & Data Visualization</span>
+      <span class="working-on-badge">🤖 Generative AI & LLMs</span>
+      <span class="working-on-badge">💻 DSA & Problem Solving</span>
+      <span class="working-on-badge">🎯 Technical & Placement Preparation</span>
+      <span class="working-on-badge">📜 Professional Certifications</span>
+      <span class="working-on-badge">🌐 Portfolio & GitHub Enhancement</span>
+    </div>
+
+  </div>
+</div>
+
+  <!-- Certifications -->
+  <section id="certifications" class="services">
+    <div class="container">
+      <div class="section-title"><h2>Certifications</h2></div>
+      <p class="section-note">Upload PDFs to <code>assets/certificates/</code> — filenames are in the README inside that folder.</p>
+      <div class="row">
+
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="cert-category-title">☁️ Cloud &amp; AI</div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>AWS Academy – Cloud Security Foundations</h5><div class="cert-issuer">Amazon Web Services (AWS Academy)</div><div class="cert-date">2025</div><a href="assets/certificates/aws-cloud-security.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Cloud Foundation</h5><div class="cert-issuer">AWS Academy</div><div class="cert-date">2025</div><a href="assets/certificates/cloud-foundation.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Cloud Security</h5><div class="cert-issuer">AWS Academy</div><div class="cert-date">2025</div><a href="assets/certificates/cloud-security.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Generative AI</h5><div class="cert-issuer">AWS Academy</div><div class="cert-date">2025</div><a href="assets/certificates/gen-ai.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Swait AI Challenge</h5><div class="cert-issuer">GUVI – HCL</div><div class="cert-date">2024</div><a href="assets/certificates/swait-ai-guvi.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Swait AI Workshop</h5><div class="cert-issuer">GUVI – HCL (Workshop)</div><div class="cert-date">2024</div><a href="assets/certificates/swait-ai-workshop.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+
+          <div class="cert-category-title">💻 Programming &amp; Data Science</div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Learn Java</h5><div class="cert-issuer">GUVI / CodeChef</div><div class="cert-date">2024</div><a href="assets/certificates/learn-java.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Python Basics</h5><div class="cert-issuer">Infosys Springboard</div><div class="cert-date">2024</div><a href="assets/certificates/infosys-python.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Introduction to Data Science</h5><div class="cert-issuer">VIP 2024 Program</div><div class="cert-date">2024</div><a href="assets/certificates/vip-intro-data-science.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>MATLAB Training</h5><div class="cert-issuer">MathWorks</div><div class="cert-date">2024</div><a href="assets/certificates/matlab-certificate.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="cert-category-title">🔒 Networking &amp; Cybersecurity</div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Computer Networks Basics</h5><div class="cert-issuer">Cisco Networking Academy</div><div class="cert-date">2024</div><a href="assets/certificates/cisco-networking.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Cybersecurity Essentials</h5><div class="cert-issuer">Cisco Networking Academy</div><div class="cert-date">2024</div><a href="assets/certificates/cisco-cybersecurity.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Cybersecurity (VIP 2024)</h5><div class="cert-issuer">VIP 2024 Program</div><div class="cert-date">2024</div><a href="assets/certificates/vip-cybersecurity.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+
+          <div class="cert-category-title">🏆 Achievements &amp; Internships</div>
+          <div class="cert-card"><div class="cert-icon trophy"><i class="bx bxs-trophy"></i></div><div class="cert-body"><h5>PSG Hackathon</h5><div class="cert-issuer">PSG College of Technology</div><div class="cert-date">2024</div><a href="assets/certificates/psg-hackathon.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>NIC Internship Completion</h5><div class="cert-issuer">National Informatics Center</div><div class="cert-date">Jan 2025</div><a href="assets/certificates/nic-intern-certificate.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>Protégé Wealth Internship</h5><div class="cert-issuer">Protégé Wealth, Bengaluru</div><div class="cert-date">Jun 2024</div><a href="assets/certificates/protege-intern-certificate.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+          <div class="cert-card"><div class="cert-icon"><i class="bx bxs-badge-check"></i></div><div class="cert-body"><h5>CSBS Program Certificate</h5><div class="cert-issuer">Thiagarajar College of Engineering</div><div class="cert-date">2024</div><a href="assets/certificates/csbs-certificate.pdf" target="_blank"><i class="bx bx-link-external"></i> View Certificate</a></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CV -->
   <section id="cv" class="services">
     <div class="container">
-      <div class="section-title">
-        <h2>CV</h2>
-      </div>
+      <div class="section-title"><h2>CV</h2></div>
       <div class="row">
-        <div class="col-md-3 mt-4 mt-md-0 icon-box" data-aos="fade-up" data-aos-delay="100">
-          <a href="port\SIVAPRAVEENA_PALANISAMY ...pdf" target="_blank"><div class="icon"><i class="icofont-page"></i></div></a>
-          <h4 class="title"><a style="color:#12d640;" href="port\SIVAPRAVEENA_PALANISAMY ...pdf" target="_blank">Curriculum Vitae</a></h4>
-          <p class="description" style="color:#fff;">The above link contains my CV. <a href="port\SIVAPRAVEENA_PALANISAMY ...pdf" target="_blank">here</a>.</p>
+        <div class="col-md-3 mt-4 mt-md-0 icon-box" data-aos="fade-up">
+          <a href="SIVAPRAVEENA_PALANISAMY.pdf" target="_blank"><div class="icon"><i class="icofont-page"></i></div></a>
+          <h4 class="title"><a style="color:#12d640;" href="SIVAPRAVEENA_PALANISAMY.pdf" target="_blank">Curriculum Vitae</a></h4>
+          <p class="description" style="color:#fff;">Download my full CV <a href="SIVAPRAVEENA_PALANISAMY.pdf" target="_blank">here</a>.</p>
         </div>
-
       </div>
     </div>
   </section>
-  
-  <!-- ======= End CV Section ======= -->
 
-
-
-  <!-- ======= Start Contact Section ======= -->
-
+  <!-- Contact -->
   <section id="contact" class="contact">
     <div class="container">
-      <div class="section-title">
-        <h2>Contact</h2>
-      </div>
+      <div class="section-title"><h2>Contact</h2></div>
       <div class="row">
         <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
           <div class="info-box">
@@ -431,32 +517,24 @@
               <a href="mailto:vishalisibi@gmail.com" target="_blank" class="gmail"><i class="bx bxl-google"></i></a>
               <a href="https://www.linkedin.com/in/sivapraveena-palanisamy-/" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
               <a href="https://github.com/Sivapraveena-20" target="_blank" class="github"><i class="bx bxl-github"></i></a>
-              
+            </div>
           </div>
         </div>
         <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
           <div class="info-box">
             <i class="bx bx-envelope"></i>
             <h3 style="color:#12d640;">Email</h3>
-            <a href="mailto:vishalisibi@gmail.com" target="_blank"> <p><i class="icofont-rounded-right"></i> vishalisibi@gmail.com</p> </a>
-            </div>
+            <a href="mailto:vishalisibi@gmail.com" target="_blank"><p><i class="icofont-rounded-right"></i> vishalisibi@gmail.com</p></a>
+          </div>
         </div>
       </div>
       <form action="forms/contact.php" method="post" role="form" class="php-email-form mt-4">
         <div class="row">
-          <div class="col-md-6 form-group">
-            <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
-          </div>
-          <div class="col-md-6 form-group mt-3 mt-md-0">
-            <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
-          </div>
+          <div class="col-md-6 form-group"><input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required></div>
+          <div class="col-md-6 form-group mt-3 mt-md-0"><input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required></div>
         </div>
-        <div class="form-group mt-3">
-          <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
-        </div>
-        <div class="form-group mt-3">
-          <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
-        </div>
+        <div class="form-group mt-3"><input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required></div>
+        <div class="form-group mt-3"><textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea></div>
         <div class="my-3">
           <div class="loading">Loading</div>
           <div class="error-message"></div>
@@ -466,12 +544,6 @@
       </form>
     </div>
   </section>
-
-  <!-- ======= End Contact Section ======= -->
-
-
-
-  <!-- Vendor JS Files -->
 
   <script src="assets/vendor/jquery/jquery.min.js"></script>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -484,21 +556,31 @@
   <script src="assets/vendor/venobox/venobox.min.js"></script>
   <script src="assets/vendor/typed.js/typed.min.js"></script>
 
-  <script type="text/javascript">
-    var typed = new Typed('.typing',{
-      strings: ["an Engineer", "a Developer", "a Researcher"],
-      loop: true,
-      typeSpeed: 85,
-      backSpeed: 85
+  <script>
+    /* Typewriter */
+    var typed = new Typed('.typing', {
+      strings: ["a Data Analyst","an ML Engineer","a Full Stack Developer","a Problem Solver"],
+      loop: true, typeSpeed: 80, backSpeed: 60
     });
+
+    /* Skills tabs — Bootstrap 4 safe vanilla JS */
+    function switchSkillTab(e, tabId) {
+      e.preventDefault();
+      document.querySelectorAll('.skill-tab-pane').forEach(function(p){ p.classList.remove('active-tab'); });
+      document.querySelectorAll('#skillsTab .nav-link').forEach(function(l){ l.classList.remove('active'); });
+      document.getElementById(tabId).classList.add('active-tab');
+      e.target.classList.add('active');
+    }
+
+    /* Project column tabs */
+    function switchProjTab(el, panelId) {
+      document.querySelectorAll('.proj-col-tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.proj-col-panel').forEach(function(p){ p.classList.remove('active'); });
+      el.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
   </script>
 
-
-
-  <!-- Template Main JS File -->
-
   <script src="assets/js/main.js"></script>
-
 </body>
-
 </html>
